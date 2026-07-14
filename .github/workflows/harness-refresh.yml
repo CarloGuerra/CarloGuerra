@@ -1,0 +1,78 @@
+name: Harness Refresh Reminder
+
+# Todo dia 1º do mês às 09:00 UTC, verifica drift dos docs núcleo.
+# Se houver drift provável, abre (ou atualiza) uma issue lembrando de rodar o refresh.
+on:
+  schedule:
+    - cron: "0 9 1 * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check-drift:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check doc staleness
+        id: check
+        run: |
+          set +e
+          REPORT="$(node scripts/harness-refresh.mjs --check 2>&1)"
+          STATUS=$?
+          echo "$REPORT"
+          {
+            echo "report<<EOF"
+            echo "$REPORT"
+            echo "EOF"
+            echo "stale=$STATUS"
+          } >> "$GITHUB_OUTPUT"
+          exit 0
+      - name: Open or update refresh issue
+        if: steps.check.outputs.stale == '1'
+        uses: actions/github-script@v7
+        env:
+          DRIFT_REPORT: ${{ steps.check.outputs.report }}
+        with:
+          script: |
+            const title = "Harness Refresh: docs núcleo com provável drift";
+            const body = [
+              "O check mensal detectou docs núcleo possivelmente desatualizados em relação ao código.",
+              "",
+              "```",
+              process.env.DRIFT_REPORT || "(relatório indisponível)",
+              "```",
+              "",
+              "**Como resolver:** basta abrir o projeto no Claude Code. O plano de atualização",
+              "é criado automaticamente no início da sessão — peça ao agente para executá-lo.",
+              "Detalhes em `docs/AGENTIC_SKILLS_GUIDE.md`.",
+            ].join("\n");
+            const { data: issues } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: "open",
+              labels: "harness-refresh",
+            });
+            if (issues.length) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: issues[0].number,
+                body,
+              });
+            } else {
+              await github.rest.issues.create({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                title,
+                body,
+                labels: ["harness-refresh"],
+              });
+            }
