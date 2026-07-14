@@ -1,0 +1,16 @@
+{
+  "name": "recall-carloguerra-carloguerra-1784058240306",
+  "private": true,
+  "version": "0.1.0",
+  "description": "recall-CarloGuerra-CarloGuerra-1784058240306 bootstrap created with create-harness-repo",
+  "type": "module",
+  "scripts": {
+    "harness:validate": "node scripts/harness-validate.mjs",
+    "harness:new-plan": "node scripts/new-plan.mjs",
+    "harness:refresh": "node scripts/harness-refresh.mjs",
+    "harness:refresh-check": "node scripts/harness-refresh.mjs --check",
+    "harness:secret-scan": "node scripts/secret-scan.mjs",
+    "compound:check": "node scripts/compound-check.mjs",
+    "harness:compound-check": "node scripts/compound-check.mjs"
+  }
+}
