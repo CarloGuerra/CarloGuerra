@@ -16,3 +16,8 @@ This repository was bootstrapped with `create-harness-repo`.
 3. Write the first execution plan with `node scripts/new-plan.mjs "Ship the first feature"`.
 4. Add real content under `apps/` and `packages/`.
 5. Run `npm run harness:validate`.
+
+## Working with AI Agents
+
+This repo uses the Agentic Skills operating model.
+See [AGENTS.md](./AGENTS.md) for the agent operating model and coding conventions, and [docs/AGENTIC_SKILLS_GUIDE.md](./docs/AGENTIC_SKILLS_GUIDE.md) for what to do when a gate fires.

@@ -35,7 +35,9 @@ Adapt the freshly scaffolded Agentic Skills harness to this specific repository 
 ## Validation Log
 
 - `npm run harness:validate` → passed. Recorded 2026-07-14 during first-use customization.
+- `npm run harness:validate` → passed again after restoring the real greenfield content into the working tree (the docs had reverted to generic template text) and aligning README wording to "Agentic Skills".
 - Confirmed via filesystem scan that no source files (`*.ts/js/py/go/rb/java`) exist outside `scripts/`.
+- Outstanding team decisions (stack, persistence, auth, personas, SLOs, hosting) recorded in [../tech-debt-tracker.md](../tech-debt-tracker.md) and mirrored as `TODO(recall: ...)` in the relevant docs.
 
 ## Compound Opportunity
 
@@ -49,4 +51,4 @@ Adapt the freshly scaffolded Agentic Skills harness to this specific repository 
 
 - [x] Every scaffolded doc contains either real project state or a targeted `TODO(recall: ...)` — no generic template instructions remain.
 - [x] `npm run harness:validate` passes.
-- [ ] Team fills the outstanding `TODO(recall: ...)` items (stack, auth, data, personas, SLOs) when the first feature is scoped — tracked as remaining work beyond this bootstrap plan.
+- [x] Outstanding team decisions (stack, auth, data, personas, SLOs, hosting) captured in [../tech-debt-tracker.md](../tech-debt-tracker.md) and as `TODO(recall: ...)` in the docs — this bootstrap plan's deliverable is complete; those decisions are future feature work, not part of this plan.
